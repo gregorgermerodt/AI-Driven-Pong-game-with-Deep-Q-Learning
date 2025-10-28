@@ -1,0 +1,35 @@
+run:
+  seed: 1                           # Random seed for reproducibility
+  device: "cpu"                     # Device to use ("cpu" or "cuda")
+  iterations: 100                   # Number of training iterations
+  steps_per_it: 1000                # Max steps per iteration before termination
+  best_model_path: "best_model.pt"  # Path to save the best model
+  print_every: 10                   # Print training progress every N iterations
+
+env:
+  field_w: 1.0                # Width of the playing field
+  field_h: 1.0                # Height of the playing field
+  paddle_h: 0.2               # Paddle height (field units)
+  paddle_speed: 1.0           # Paddle movement speed
+  ball_speed: 1.2             # Ball base speed
+  dt: 0.016                   # Time step (~60 FPS)
+  step_penalty: -0.01         # Small penalty per step to encourage faster goals
+  reward_hit: +0.1            # Reward for hitting the ball
+  reward_miss: -1.0           # Penalty for missing the ball (opponent scores)
+  reward_goal: +1.0           # Reward for scoring a goal
+  obs_normalized: true        # Whether to normalize observations
+  points_to_win: 11           # Points required to win a match
+  paddle_thickness: 0.02      # Thickness of the paddle (field units)
+
+agent:
+  gamma: 0.99                    # Discount factor for future rewards
+  lr: 0.001                      # Learning rate for the optimizer (α)
+  target_update_interval: 1000   # Steps before updating the target network
+  replay_capacity: 50000         # Maximum size of the replay buffer
+  batch_size: 64                 # Minibatch size for training
+  warmup_steps: 1000             # Steps to fill replay buffer before training
+  epsilon_start: 1.0             # Initial exploration rate
+  epsilon_end: 0.05              # Minimum exploration ratey
+
+model:
+  hidden_nn_layers: [64, 64]    # Hidden layer sizes for the neural network
